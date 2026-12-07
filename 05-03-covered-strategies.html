@@ -42,23 +42,27 @@
       <p><b>Параметры конструкции:</b> 100 акций + один короткий колл OTM (обычно страйк на 5–10% выше
       текущей цены), срок 30–45 дней, объём — против реального размера позиции в акциях.</p>
 
-      <table class="tbl">
+      
+<div class="table-wrap"><table class="tbl">
         <tr><th>Параметр</th><th>Покрытый колл (акции по S, колл страйк K &gt; S, премия p)</th></tr>
         <tr><td>Максимальная прибыль</td><td class="num">(K − S) + p — потолок, рост выше K не ваш</td></tr>
         <tr><td>Максимальный убыток</td><td class="num">падение акций минус p — почти полный риск акции</td></tr>
         <tr><td>Точка безубыточности</td><td class="num">S − p</td></tr>
         <tr><td>Когда зарабатывает</td><td>цена держится или растёт не быстрее страйка</td></tr>
         <tr><td>Ставка</td><td>боковик / медленный рост; время — мой союзник</td></tr>
-      </table>
+      </table></div>
+
 
       <div class="example">
         <div class="ex-title">Пример · Акции по 100, продан колл 110 за 2</div>
-        <table class="tbl">
+        
+<div class="table-wrap"><table class="tbl">
           <tr><th>Сценарий на экспирацию</th><th>Акции</th><th>Колл 110</th><th>Премия</th><th>Итог</th></tr>
           <tr><td class="num">95</td><td class="num">−5</td><td class="num">0 (истёк)</td><td class="num">+2</td><td class="num">−3</td></tr>
           <tr><td class="num">105</td><td class="num">+5</td><td class="num">0</td><td class="num">+2</td><td class="num">+7</td></tr>
           <tr><td class="num">120</td><td class="num">+20</td><td class="num">−10 (назначение)</td><td class="num">+2</td><td class="num">+12</td></tr>
-        </table>
+        </table></div>
+
         <div class="ex-calc">95:  −5 + 2 = −3      премия лишь смягчила падение
 105: +5 + 2 = +7      обычный рост плюс «аренда»
 120: (110 − 100) + 2 = +12  — максимум: рост выше 110 вам не принадлежит</div>
@@ -79,24 +83,28 @@
       стороне.</p>
       <p><b>Параметры:</b> деньги на весь объём (страйк × лот); пут OTM ниже текущей цены; срок 30–45 дней.</p>
 
-      <table class="tbl">
+      
+<div class="table-wrap"><table class="tbl">
         <tr><th>Параметр</th><th>CSP (пут страйк K, премия p)</th></tr>
         <tr><td>Максимальная прибыль</td><td class="num">p</td></tr>
         <tr><td>Максимальный убыток</td><td class="num">K − p (если актив уходит почти в ноль)</td></tr>
         <tr><td>Точка безубыточности</td><td class="num">K − p</td></tr>
         <tr><td>Когда зарабатывает</td><td>цена остаётся выше K − p</td></tr>
         <tr><td>Ставка</td><td>цена не падает заметно; при падении — купить дёшево по плану</td></tr>
-      </table>
+      </table></div>
+
 
       <div class="example">
         <div class="ex-title">Пример · Акция 100, продан пут 95 за 2.5</div>
-        <table class="tbl">
+        
+<div class="table-wrap"><table class="tbl">
           <tr><th>Цена на экспирации</th><th>Что происходит</th><th>Расчёт</th><th>Итог</th></tr>
           <tr><td class="num">100</td><td>пут истёк</td><td class="num">+2.5</td><td class="num">+2.5</td></tr>
           <tr><td class="num">95</td><td>на границе</td><td class="num">+2.5 − 0</td><td class="num">+2.5</td></tr>
           <tr><td class="num">92.5</td><td>безубыток</td><td class="num">+2.5 − 2.5</td><td class="num">0</td></tr>
           <tr><td class="num">70</td><td>назначение: покупка по 95</td><td class="num">+2.5 − 25</td><td class="num">−22.5</td></tr>
-        </table>
+        </table></div>
+
         <div class="ex-calc">Цена 70:  вы обязаны купить по 95 то, что стоит 70:  2.5 − (95 − 70) = −22.5
 Безубыточность: 95 − 2.5 = 92.5</div>
         <p style="margin-bottom:0; font-size:.92em; color:var(--muted)">Вот где прячется риск: премия 2.5 —

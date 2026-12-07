@@ -49,14 +49,16 @@
         <li><b>Дебет</b> = премия колла + премия пута — ваша суммарная ставка и одновременно «расстояние», которое должна пройти цена.</li>
       </ul>
 
-      <table class="tbl">
+      
+<div class="table-wrap"><table class="tbl">
         <tr><th>Параметр</th><th>Длинный стрэддл (страйк K, дебет d)</th><th>Длинный стрэнгл (колл K2, пут K1, дебет d)</th></tr>
         <tr><td>Максимальная прибыль</td><td>не ограничена вверх, K − d вниз</td><td>не ограничена вверх, K1 − d вниз</td></tr>
         <tr><td>Максимальный убыток</td><td class="num">d</td><td class="num">d</td></tr>
         <tr><td>Безубыточность</td><td class="num">K + d и K − d</td><td class="num">K2 + d и K1 − d</td></tr>
         <tr><td>Когда зарабатывает</td><td>цена ушла от K дальше, чем d</td><td>цена вышла за границы ещё дальше</td></tr>
         <tr><td>Ставка</td><td colspan="2">размах движения превысит уплаченный дебет до экспирации</td></tr>
-      </table>
+      </table></div>
+
 
       
 
@@ -65,14 +67,16 @@
 <h2>Числовой пример: P&amp;L по сценариям</h2>
       <div class="example">
         <div class="ex-title">Пример · Стрэддл 100: колл 4 + пут 4, дебет 8, 45 дней</div>
-        <table class="tbl">
+        
+<div class="table-wrap"><table class="tbl">
           <tr><th>Сценарий</th><th>Цена</th><th>Колл 100</th><th>Пут 100</th><th>Итог</th></tr>
           <tr><td>Без движения</td><td class="num">100</td><td class="num">0</td><td class="num">0</td><td class="num">−8</td></tr>
           <tr><td>+3%</td><td class="num">103</td><td class="num">+3</td><td class="num">0</td><td class="num">−5</td></tr>
           <tr><td>−3%</td><td class="num">97</td><td class="num">0</td><td class="num">+3</td><td class="num">−5</td></tr>
           <tr><td>+10%</td><td class="num">110</td><td class="num">+10</td><td class="num">0</td><td class="num">+2</td></tr>
           <tr><td>−10%</td><td class="num">90</td><td class="num">0</td><td class="num">+10</td><td class="num">+2</td></tr>
-        </table>
+        </table></div>
+
         <div class="ex-calc">Дебет: 4 + 4 = 8
 Безубыток вверх: 100 + 8 = 108   вниз: 100 − 8 = 92
 +3%:  3 − 8 = −5     движение было, премии не хватило

@@ -39,13 +39,15 @@
       <p>Обе ноги одного типа и срока — значит, конструкция остаётся ставкой на <b>направление в заданный
       срок</b>. Продавая дальнюю ногу, вы: (1) снижаете цену входа, (2) фиксируете максимальный убыток,
       (3) сознательно отказываетесь от роста выше проданного страйка. Четыре вида:</p>
-      <table class="tbl">
+      
+<div class="table-wrap"><table class="tbl">
         <tr><th>Вид</th><th>Ноги</th><th>Платите или получаете</th><th>Ставка</th></tr>
         <tr><td><b>Бычий колл-дебет</b></td><td>купить колл K1, продать колл K2 &gt; K1</td><td>платите (дебет)</td><td>рост до K2 и выше</td></tr>
         <tr><td><b>Медвежий пут-дебет</b></td><td>купить пут K2, продать пут K1 &lt; K2</td><td>платите (дебет)</td><td>падение до K1 и ниже</td></tr>
         <tr><td><b>Бычий пут-кредит</b></td><td>продать пут K1, купить пут K0 &lt; K1</td><td>получаете (кредит)</td><td>цена остаётся выше K1</td></tr>
         <tr><td><b>Медвежий колл-кредит</b></td><td>продать колл K2, купить колл K3 &gt; K2</td><td>получаете (кредит)</td><td>цена остаётся ниже K2</td></tr>
-      </table>
+      </table></div>
+
       <div class="callout accent">
         <span class="co-title">Ключевая мысль</span>
         Дебетовый спред — вы платите за движение и страхуете покупку: меньше стоит, меньше теряет.
@@ -66,28 +68,32 @@
       
 <div class="widget" data-widget="payoff" data-presets="bull-call,bear-put,bull-put,bear-call"></div>
 <h2>Паспорт позиции: бычий колл-спред 100/110</h2>
-      <table class="tbl">
+      
+<div class="table-wrap"><table class="tbl">
         <tr><th>Параметр</th><th>Значение</th></tr>
         <tr><td>Конструкция</td><td>купить колл 100 за 5, продать колл 110 за 2 → дебет 3</td></tr>
         <tr><td>Максимальная прибыль</td><td class="num">10 − 3 = 7 (при цене ≥ 110)</td></tr>
         <tr><td>Максимальный убыток</td><td class="num">3 (уплаченный дебет)</td></tr>
         <tr><td>Точка безубыточности</td><td class="num">103 (нижний страйк + дебет)</td></tr>
         <tr><td>Когда зарабатывает</td><td>цена выше 103 на экспирации, максимум при ≥ 110</td></tr>
-      </table>
+      </table></div>
+
 
       
 
       <h2>Числовой пример: полный P&amp;L по сценариям</h2>
       <div class="example">
         <div class="ex-title">Пример · Бычий колл-спред 100/110, дебет 3</div>
-        <table class="tbl">
+        
+<div class="table-wrap"><table class="tbl">
           <tr><th>Цена на экспирации</th><th>Колл 100 (длинный)</th><th>Колл 110 (короткий)</th><th>Итог</th></tr>
           <tr><td class="num">90</td><td class="num">0</td><td class="num">0</td><td class="num">−3</td></tr>
           <tr><td class="num">100</td><td class="num">0</td><td class="num">0</td><td class="num">−3</td></tr>
           <tr><td class="num">105</td><td class="num">+5</td><td class="num">0</td><td class="num">+2</td></tr>
           <tr><td class="num">110</td><td class="num">+10</td><td class="num">0</td><td class="num">+7</td></tr>
           <tr><td class="num">120</td><td class="num">+20</td><td class="num">−10</td><td class="num">+7</td></tr>
-        </table>
+        </table></div>
+
         <div class="ex-calc">Дебет:      5 − 2 = 3
 Макс. прибыль:  10 − 3 = 7      (ширина минус дебет)
 Макс. убыток:   3               (дебет)
