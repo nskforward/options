@@ -988,3 +988,10 @@ details.dive h2 { font-size: 1.12em; margin-top: .9em; }
   .focus-btn { display: none; }
   .pmap-actions { margin-left: 0; }
 }
+
+.payoff-tag {
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

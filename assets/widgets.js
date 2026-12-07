@@ -19,10 +19,28 @@
     if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
     return n;
   }
-  function num(x, d) { return OCMath.fmt(x, d == null ? 2 : d); }
+  function num(x, d) { return OCMath.fmt(x, d == null ? 2 : d).replace(/^-/, '\u2212'); }
   function sgn(x, d) { return (x > 0 ? '+' : x < 0 ? '\u2212' : '') + num(Math.abs(x), d == null ? 2 : d); }
   function pct(x, d) { return num(x, d == null ? 1 : d) + '%'; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function niceStep(range, target) {
+    var raw = range / Math.max(1, target);
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var norm = raw / mag;
+    var step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+    return step * mag;
+  }
+  function ticksOf(min, max, target) {
+    var step = niceStep(max - min, target);
+    var start = Math.ceil(min / step - 1e-9) * step;
+    var arr = [];
+    for (var v = start; v <= max + 1e-9; v += step) arr.push(Math.round(v * 1e6) / 1e6);
+    return { list: arr, step: step };
+  }
+  function tickFmt(v, step) {
+    return num(v, Math.abs(step) < 1 ? 1 : 0);
+  }
 
   /* ============================================================
      Payoff-конструктор
@@ -111,7 +129,6 @@
     var out = el('div', 'w-out');
     var legend = el('div', 'w-legend');
     var note = el('div', 'w-note');
-    note.textContent = 'Значения — на одну единицу базового актива, без лота. Пунктир — позиция для сравнения.';
 
     host.appendChild(chips); host.appendChild(chartBox); host.appendChild(ctrl); host.appendChild(out); host.appendChild(legend); host.appendChild(note);
 
@@ -163,21 +180,20 @@
       var Y = function (y) { return m.t + (y1 - y) / (y1 - y0) * (H - m.t - m.b); };
       var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': p.title });
 
-      // сетка и подписи
-      for (var g = 0; g <= 4; g++) {
-        var gy = y0 + (y1 - y0) * g / 4;
-        var line = svgEl('line', { x1: m.l, y1: Y(gy), x2: W - m.r, y2: Y(gy), 'class': 'chart-grid' });
-        svg.appendChild(line);
+      // сетка и подписи — «круглые» деления
+      var yt = ticksOf(y0, y1, 5);
+      yt.list.forEach(function (gy) {
+        svg.appendChild(svgEl('line', { x1: m.l, y1: Y(gy), x2: W - m.r, y2: Y(gy), 'class': 'chart-grid' }));
         var tl = svgEl('text', { x: m.l - 6, y: Y(gy) + 3.5, 'text-anchor': 'end', 'class': 'payoff-label' });
-        tl.textContent = num(gy, Math.abs(gy) < 10 ? 1 : 0);
+        tl.textContent = tickFmt(gy, yt.step);
         svg.appendChild(tl);
-      }
-      for (var gx = 0; gx <= 4; gx++) {
-        var xx = x0 + (x1 - x0) * gx / 4;
+      });
+      var xt = ticksOf(x0, x1, 6);
+      xt.list.forEach(function (xx) {
         var tx = svgEl('text', { x: X(xx), y: H - 10, 'text-anchor': 'middle', 'class': 'payoff-label' });
-        tx.textContent = num(xx, 0);
+        tx.textContent = tickFmt(xx, xt.step);
         svg.appendChild(tx);
-      }
+      });
       svg.appendChild(svgEl('line', { x1: m.l, y1: Y(0), x2: W - m.r, y2: Y(0), 'class': 'payoff-zero' }));
 
       function pathOf(arr, cls) {
@@ -219,8 +235,8 @@
       var rows = [
         ['При цене ' + num(cur, 1) + ': P&L', sgn(cy, 1)],
         ['Безубыточность', be.length ? be.map(function (b) { return num(b, 1); }).join(' и ') : '—'],
-        ['Максимум в окне графика', sgn(y1 - padY, 1)],
-        ['Минимум в окне графика', sgn(y0 + padY, 1)]
+        ['Максимум на графике', sgn(y1 - padY, 1)],
+        ['Минимум на графике', sgn(y0 + padY, 1)]
       ];
       out.innerHTML = rows.map(function (r) {
         return '<div class="w-line"><span>' + esc(r[0]) + '</span><b>' + r[1] + '</b></div>';
@@ -228,6 +244,8 @@
 
       legend.innerHTML = '<span><i style="background:var(--accent-2)"></i>' + esc(p.title) + '</span>' +
         (p.compare ? '<span><i style="background:var(--accent)"></i>' + esc(p.compareLabel || 'эквивалент') + '</span>' : '');
+      note.textContent = 'Значения — на одну единицу базового актива, без лота.' +
+        (p.compare ? ' Пунктир — позиция для сравнения.' : '');
 
       // перетаскивание курсора
       svg.style.cursor = 'ew-resize';
@@ -269,19 +287,19 @@
     var Y = function (y) { return m.t + (y1 - y) / (y1 - y0) * (H - m.t - m.b); };
     var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' });
 
-    for (var g = 0; g <= 4; g++) {
-      var gy = y0 + (y1 - y0) * g / 4;
+    var yt = ticksOf(y0, y1, 5);
+    yt.list.forEach(function (gy) {
       svg.appendChild(svgEl('line', { x1: m.l, y1: Y(gy), x2: W - m.r, y2: Y(gy), 'class': 'chart-grid' }));
       var t = svgEl('text', { x: m.l - 6, y: Y(gy) + 3.5, 'text-anchor': 'end', 'class': 'chart-label' });
-      t.textContent = spec.yfmt ? spec.yfmt(gy) : num(gy, 1);
+      t.textContent = spec.yfmt ? spec.yfmt(gy) : tickFmt(gy, yt.step);
       svg.appendChild(t);
-    }
-    for (var gx = 0; gx <= 4; gx++) {
-      var xx = x0 + (x1 - x0) * gx / 4;
+    });
+    var xt = ticksOf(x0, x1, 6);
+    xt.list.forEach(function (xx) {
       var tx = svgEl('text', { x: X(xx), y: H - 9, 'text-anchor': 'middle', 'class': 'chart-label' });
-      tx.textContent = spec.xfmt ? spec.xfmt(xx) : num(xx, 0);
+      tx.textContent = spec.xfmt ? spec.xfmt(xx) : tickFmt(xx, xt.step);
       svg.appendChild(tx);
-    }
+    });
     svg.appendChild(svgEl('line', { x1: m.l, y1: H - m.b, x2: W - m.r, y2: H - m.b, 'class': 'chart-axis' }));
 
     var d = spec.points.map(function (p, i) { return (i ? 'L' : 'M') + X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1); }).join(' ');

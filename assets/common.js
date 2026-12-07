@@ -531,7 +531,7 @@
     var bar = document.createElement('div');
     bar.className = 'pmap';
     bar.innerHTML =
-      '<div class="pmap-head"><span class="pmap-time">⏱ ' + mins + ' мин</span>' +
+      '<div class="pmap-head"><span class="pmap-time">≈ ' + mins + ' мин</span>' +
       '<span class="pmap-label">Карта раздела</span>' +
       '<span class="pmap-actions">' +
       '<a class="pmap-act" href="#quiz">К тесту</a>' +
