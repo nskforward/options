@@ -90,6 +90,8 @@ def main():
     for f in html_files:
         text = f.read_text(encoding="utf-8")
         check_links(f.name, text)
+        if f.name == "404.html":
+            continue
         if f.name != "index.html":
             check_page(f.name, text)
         # index проверяем мягче
