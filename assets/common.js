@@ -2,8 +2,8 @@
    Опционы: бизнес оценки рисков — общий движок сайта.
    Отвечает за: тему, сайдбар-оглавление, хлебные крошки,
    prev/next навигацию, поиск, тесты (renderQuiz), прогресс чтения,
-   сохранение чеклистов, оглавление на главной.
-   КОНТРАКТ: контент страниц НИКОГДА не редактируется здесь.
+   сохранение чеклистов, оглавление на главной, карту раздела,
+   сворачиваемые «погружения» и режим «только главное».
    Окно: window.renderQuiz, window.OC
    ============================================================ */
 (function () {
@@ -18,67 +18,111 @@
     5: { title: 'Стратегии', emoji: '♟️' },
     6: { title: 'Управление позицией', emoji: '🎛️' },
     7: { title: 'Системная торговля', emoji: '📈' },
-    8: { title: 'Тренажёр «Лотерейные билеты»', emoji: '🎟️' },
-    9: { title: 'Московская биржа', emoji: '🏛️' },
-    10: { title: 'Опционы + фьючерсы', emoji: '🔗' }
+    8: { title: 'Фьючерсы и площадки', emoji: '🔗' },
+    9: { title: 'Тренажёр «Лотерейные билеты»', emoji: '🎟️' }
   };
 
   // f — файл; t — заголовок; p — часть; k — ключевые слова для поиска
   var NAV = [
-    { f: '01-01-option-basics.html',          t: 'Что такое опцион: права и обязанности',        p: 1, k: 'опцион премия право обязательство покупатель продавец экспирация азбука базовый актив' },
-    { f: '01-02-call-put.html',               t: 'Колл и пут: четыре базовые позиции',           p: 1, k: 'колл пут long short лонг шорт покупка продажа длинный короткий позиции' },
-    { f: '01-03-terms.html',                  t: 'Ключевые термины: страйк, экспирация, премия', p: 1, k: 'страйк strike экспирация премия спецификация лот дата исполнения цена страйка' },
-    { f: '01-04-moneyness.html',              t: 'ITM, ATM и OTM: «в деньгах» и «вне денег»',    p: 1, k: 'itm atm otm в деньгах вне денег при деньгах moneyness внутренняя стоимость' },
-    { f: '01-05-value.html',                  t: 'Внутренняя и временная стоимость',             p: 1, k: 'внутренняя временная стоимость intrinsic extrinsic распад тета время' },
-    { f: '01-06-payoff.html',                 t: 'Графики выплат (payoff)',                      p: 1, k: 'payoff график выплат безубыточность точка максимальный убыток прибыль калькулятор' },
+    { f: '01-01-option-contract.html',        t: 'Что такое опцион и паспорт контракта',       p: 1, k: 'опцион премия право обязанность покупатель продавец экспирация базовый актив страйк лот расчёт спецификация' },
+    { f: '01-02-positions-payoff.html',       t: 'Четыре позиции и графики выплат',             p: 1, k: 'колл пут long short лонг шорт позиции payoff график выплат безубыточность' },
+    { f: '01-03-moneyness-value.html',        t: 'ITM, ATM, OTM и анатомия премии',              p: 1, k: 'itm atm otm в деньгах вне денег внутренняя временная стоимость intrinsic extrinsic распад тета' },
 
-    { f: '02-01-insurance.html',              t: 'Опционы как страховка',                        p: 2, k: 'страховка страхование аналогия премия аварийность франшиза полис' },
-    { f: '02-02-pricing-factors.html',        t: 'Что двигает цену опциона: шесть факторов',     p: 2, k: 'факторы цена базовый актив время волатильность ставка дивиденды страйк ценообразование' },
-    { f: '02-03-volatility.html',             t: 'Волатильность: историческая и ожидаемая',      p: 2, k: 'волатильность iv hv историческая ожидаемая подразумеваемая(sigma) сигма' },
-    { f: '02-04-greeks.html',                 t: 'Греки: приборная панель трейдера',             p: 2, k: 'греки дельта гамма тета вега ро delta gamma theta vega rho' },
-    { f: '02-05-volatility-smile.html',       t: 'Улыбка волатильности',                         p: 2, k: 'улыбка skew ухмылка перекос term structure структура терминов хвосты' },
+    { f: '02-01-insurance-factors.html',      t: 'Страховка и шесть факторов цены',              p: 2, k: 'страховка полис франшиза факторы цена актив время волатильность ставка дивиденды' },
+    { f: '02-02-volatility-iv-rank.html',     t: 'Волатильность: историческая, ожидаемая, IV-ранг', p: 2, k: 'волатильность iv hv историческая ожидаемая сигма iv-ранг перцентиль режимы' },
+    { f: '02-03-greeks.html',                 t: 'Греки: приборная панель трейдера',             p: 2, k: 'греки дельта гамма тета вега ро delta gamma theta vega rho' },
+    { f: '02-04-volatility-smile.html',       t: 'Улыбка волатильности',                         p: 2, k: 'улыбка skew ухмылка перекос term structure структура терминов хвосты' },
 
     { f: '03-01-probability.html',            t: 'Дельта как вероятность',                       p: 3, k: 'вероятность дельта probability itm otm шанс hit rate' },
     { f: '03-02-expected-value.html',         t: 'Матожидание и преимущество (Edge)',            p: 3, k: 'матожидание ev expected value edge преимущество ожидание частота результат' },
-    { f: '03-03-position-sizing.html',        t: 'Размер позиции',                               p: 3, k: 'размер позиции келли kelly риск на сделку 2 процента фракционный банкролл' },
+    { f: '03-03-sizing-capital.html',         t: 'Размер позиции и управление капиталом',        p: 3, k: 'размер позиции келли kelly риск на сделку капитал просадка диверсификация корреляция резерв' },
     { f: '03-04-scenario-analysis.html',      t: 'Сценарный анализ: «а что, если»',              p: 3, k: 'сценарии стресс тест что если таблица сценариев убыток' },
-    { f: '03-05-capital-management.html',     t: 'Управление капиталом',                         p: 3, k: 'капитал просадка drawdown диверсификация корреляция резерв' },
 
     { f: '04-01-delta-hedging.html',          t: 'Дельта-хеджирование',                          p: 4, k: 'дельта-хедж хеджирование ребалансировка нейтральность гамма' },
-    { f: '04-02-protective-structures.html',  t: 'Защитные конструкции: пут и коллар',           p: 4, k: 'защитный пут коллар collar страховка портфель акций франшиза' },
-    { f: '04-03-options-hedging.html',        t: 'Хеджирование опционами и замки',               p: 4, k: 'замок частичное хедж спред хеджирование конструкций реверсия' },
+    { f: '04-02-protective-structures.html',  t: 'Защитные конструкции и хеджирование',          p: 4, k: 'защитный пут коллар collar страховка портфель замок частичное хеджирование' },
 
-    { f: '05-01-long-options.html',           t: 'Покупка колла и пута',                         p: 5, k: 'покупка колл пут длинная позиция тета лотерейный билет' },
-    { f: '05-02-covered-strategies.html',     t: 'Покрытый колл и денежно-обеспеченный пут',     p: 5, k: 'покрытый колл covered call csp обеспеченный пут wheel колесо аренда акций' },
-    { f: '05-03-vertical-spreads.html',       t: 'Вертикальные спреды',                          p: 5, k: 'вертикальный спред бычий медвежий дебетовый кредитный bull call bear put' },
-    { f: '05-04-straddle-strangle.html',      t: 'Стрэддл и стрэнгл',                            p: 5, k: 'стрэддл стрэнгл straddle strangle волатильность движение ставка' },
-    { f: '05-05-condor-butterfly.html',       t: 'Железный кондор и бабочка',                    p: 5, k: 'кондор бабочка condor butterfly диапазон страйк profits' },
-    { f: '05-06-calendar-diagonal.html',      t: 'Календарные и диагональные спреды',            p: 5, k: 'календарный диагональный временной спред тета разница экспираций' },
+    { f: '05-01-sell-vs-buy.html',            t: 'Продажа против покупки премии',                p: 5, k: 'продажа премии покупка премии статистика тета страховщик страхователь' },
+    { f: '05-02-long-options.html',           t: 'Покупка колла и пута',                         p: 5, k: 'покупка колл пут длинная позиция тета лотерейный билет' },
+    { f: '05-03-covered-strategies.html',     t: 'Покрытый колл и денежно-обеспеченный пут',     p: 5, k: 'покрытый колл covered call csp обеспеченный пут wheel колесо аренда акций' },
+    { f: '05-04-vertical-spreads.html',       t: 'Вертикальные спреды',                          p: 5, k: 'вертикальный спред бычий медвежий дебетовый кредитный bull call bear put' },
+    { f: '05-05-straddle-strangle.html',      t: 'Стрэддл и стрэнгл',                            p: 5, k: 'стрэддл стрэнгл straddle strangle волатильность движение ставка' },
+    { f: '05-06-condor-butterfly.html',       t: 'Железный кондор и бабочка',                    p: 5, k: 'кондор бабочка condor butterfly диапазон страйк profits' },
+    { f: '05-07-calendar-diagonal.html',      t: 'Календарные и диагональные спреды',            p: 5, k: 'календарный диагональный временной спред тета разница экспираций' },
 
-    { f: '06-01-management-philosophy.html',  t: 'Философия управления позицией',                p: 6, k: 'управление позицией решения коррекция бездействие микроменеджмент' },
-    { f: '06-02-rolling.html',                t: 'Роллирование',                                 p: 6, k: 'ролл роллирование выкатить up down out перенос калькулятор' },
-    { f: '06-03-construction-adjustments.html', t: 'Коррекция конструкций',                      p: 6, k: 'коррекция достройка ног кондор сужение расширение разворот' },
-    { f: '06-04-management-rules.html',       t: 'Правила и чеклист управления',                 p: 6, k: 'правила чеклист управления журнал точки действий' },
+    { f: '06-01-management-philosophy.html',  t: 'Философия, триггеры и правила управления',     p: 6, k: 'управление позицией решения коррекция бездействие микроменеджмент триггеры правила' },
+    { f: '06-02-exit-rules.html',             t: 'Точки выхода',                                 p: 6, k: 'выход стоп тейк время выход волатильность цель убыток' },
+    { f: '06-03-rolling.html',                t: 'Роллирование',                                 p: 6, k: 'ролл роллирование выкатить up down out перенос калькулятор' },
+    { f: '06-04-construction-adjustments.html', t: 'Коррекция конструкций',                      p: 6, k: 'коррекция достройка ног кондор сужение расширение разворот' },
 
-    { f: '07-01-trading-plan.html',           t: 'Торговый план и журнал',                       p: 7, k: 'план журнал сделки статистика системность бизнес' },
-    { f: '07-02-sell-vs-buy.html',            t: 'Продажа против покупки премии',                p: 7, k: 'продажа премии покупка премии статистика тета страховщикhouse' },
-    { f: '07-03-exit-rules.html',             t: 'Точки выхода',                                 p: 7, k: 'выход стоп тейк время выход волатильность цель убыток' },
-    { f: '07-04-iv-rank.html',                t: 'IV-ранк и режимы волатильности',               p: 7, k: 'iv rank ранг перцентиль режимы волатильности высокая низкая' },
-    { f: '07-05-liquidity.html',              t: 'Ликвидность и спреды',                         p: 7, k: 'ликвидность спред bid ask объём открытый интерес маркет-мейкер' },
-    { f: '07-06-psychology.html',             t: 'Психология и дисциплина',                      p: 7, k: 'психология дисциплина тильта tilt эмоции мстительная сделка' },
-    { f: '07-07-taxes.html',                  t: 'Налоги и учёт',                                p: 7, k: 'налоги учёт ндфл отчётность брокер сальдирование' },
+    { f: '07-01-trading-plan.html',           t: 'Торговый план, журнал и учёт',                 p: 7, k: 'план журнал сделки статистика системность бизнес налоги учёт издержки' },
+    { f: '07-02-liquidity.html',              t: 'Ликвидность и спреды',                         p: 7, k: 'ликвидность спред bid ask объём открытый интерес маркет-мейкер' },
+    { f: '07-03-psychology.html',             t: 'Психология и дисциплина',                      p: 7, k: 'психология дисциплина тильта tilt эмоции мстительная сделка' },
 
-    { f: '08-01-lottery-theory.html',         t: 'Лотерея с известными шансами',                 p: 8, k: 'лотерея билеты шанс матожидание организатор страховщик чудо' },
-    { f: '08-02-lottery-simulator.html',      t: 'Симулятор «Лотерейные билеты»',                p: 8, k: 'симулятор игра тираж билеты тренировка практика экзамен' },
-    { f: '08-03-family-game.html',            t: 'Игра для семьи',                               p: 8, k: 'семья родственники новый год игра сервис очки призы' },
+    { f: '08-01-moex.html',                   t: 'Московская биржа: опционы на фьючерсы',        p: 8, k: 'мосбиржа moex фьючерсы го маржируемые премиальные экспирация назначение срочный рынок' },
+    { f: '08-02-crypto-bybit.html',           t: 'Криптобиржи: опционы и фьючерсы на примере ByBit', p: 8, k: 'крипта криптобиржа bybit биткоин bitcoin эфириум ethereum perpetual перп funding usdc опционы' },
+    { f: '08-03-joint-constructions.html',    t: 'Фьючерс и опционы: конструкции и синтетика',   p: 8, k: 'совместные конструкции синтетика паритет конверсия реверсия защитный пут покрытый колл коллар фьючерс' },
+    { f: '08-04-futures-lock.html',           t: 'Фьючерс как инструмент управления опционной позицией', p: 8, k: 'фьючерс замок фиксация прибыли дельта обратная позиция хедж' },
 
-    { f: '09-01-moex.html',                   t: 'Московская биржа: краткий гид',                p: 9, k: 'мосбиржа moex фьючерсы го маржируемые премиальные экспирация срочный рынок' },
-
-    { f: '10-01-synthetics.html',             t: 'Синтетика: из опционов — фьючерс, из фьючерса — опцион', p: 10, k: 'синтетика паритет конверсия реверсия синтетический фьючерс арбитраж пут-колл' },
-    { f: '10-02-futures-lock.html',           t: 'Фьючерс как инструмент управления опционной позицией', p: 10, k: 'фьючерс замок фиксация прибыли малая ликвидность дельта обратная позиция хедж' },
-    { f: '10-03-joint-constructions.html',    t: 'Совместные конструкции и экспирация на практике', p: 10, k: 'совместные конструкции коллар защита фьючерсной позиции экспирация опцион на фьючерс назначение' },
-    { f: '10-04-crypto-bybit.html',           t: 'Криптобиржи: опционы и фьючерсы на примере ByBit', p: 10, k: 'крипта криптобиржа bybit биткоин bitcoin эфириум ethereum perpetual перп funding usdc опционы' }
+    { f: '09-01-lottery-theory.html',         t: 'Лотерея с известными шансами',                 p: 9, k: 'лотерея билеты шанс матожидание организатор страховщик чудо' },
+    { f: '09-02-lottery-simulator.html',      t: 'Симулятор «Лотерейные билеты»',                p: 9, k: 'симулятор игра тираж билеты тренировка практика экзамен' },
+    { f: '09-03-family-game.html',            t: 'Игра для семьи',                               p: 9, k: 'семья родственники новый год игра сервис очки призы' }
   ];
+
+  /* ---------------- Миграция прогресса v2 ---------------- */
+  // карта старых имён файлов на новые (после реструктуризации курса)
+  var OLD2NEW = {
+    '01-01-option-basics.html': '01-01-option-contract.html',
+    '01-03-terms.html': '01-01-option-contract.html',
+    '01-02-call-put.html': '01-02-positions-payoff.html',
+    '01-06-payoff.html': '01-02-positions-payoff.html',
+    '01-04-moneyness.html': '01-03-moneyness-value.html',
+    '01-05-value.html': '01-03-moneyness-value.html',
+    '02-01-insurance.html': '02-01-insurance-factors.html',
+    '02-02-pricing-factors.html': '02-01-insurance-factors.html',
+    '02-03-volatility.html': '02-02-volatility-iv-rank.html',
+    '07-04-iv-rank.html': '02-02-volatility-iv-rank.html',
+    '02-04-greeks.html': '02-03-greeks.html',
+    '02-05-volatility-smile.html': '02-04-volatility-smile.html',
+    '03-01-probability.html': '03-01-probability.html',
+    '03-02-expected-value.html': '03-02-expected-value.html',
+    '03-03-position-sizing.html': '03-03-sizing-capital.html',
+    '03-05-capital-management.html': '03-03-sizing-capital.html',
+    '03-04-scenario-analysis.html': '03-04-scenario-analysis.html',
+    '04-01-delta-hedging.html': '04-01-delta-hedging.html',
+    '04-02-protective-structures.html': '04-02-protective-structures.html',
+    '04-03-options-hedging.html': '04-02-protective-structures.html',
+    '07-02-sell-vs-buy.html': '05-01-sell-vs-buy.html',
+    '05-01-long-options.html': '05-02-long-options.html',
+    '05-02-covered-strategies.html': '05-03-covered-strategies.html',
+    '05-03-vertical-spreads.html': '05-04-vertical-spreads.html',
+    '05-04-straddle-strangle.html': '05-05-straddle-strangle.html',
+    '05-05-condor-butterfly.html': '05-06-condor-butterfly.html',
+    '05-06-calendar-diagonal.html': '05-07-calendar-diagonal.html',
+    '06-01-management-philosophy.html': '06-01-management-philosophy.html',
+    '06-04-management-rules.html': '06-01-management-philosophy.html',
+    '07-03-exit-rules.html': '06-02-exit-rules.html',
+    '06-02-rolling.html': '06-03-rolling.html',
+    '06-03-construction-adjustments.html': '06-04-construction-adjustments.html',
+    '07-01-trading-plan.html': '07-01-trading-plan.html',
+    '07-07-taxes.html': '07-01-trading-plan.html',
+    '07-05-liquidity.html': '07-02-liquidity.html',
+    '07-06-psychology.html': '07-03-psychology.html',
+    '09-01-moex.html': '08-01-moex.html',
+    '10-04-crypto-bybit.html': '08-02-crypto-bybit.html',
+    '10-03-joint-constructions.html': '08-03-joint-constructions.html',
+    '10-01-synthetics.html': '08-03-joint-constructions.html',
+    '10-02-futures-lock.html': '08-04-futures-lock.html',
+    '08-01-lottery-theory.html': '09-01-lottery-theory.html',
+    '08-02-lottery-simulator.html': '09-02-lottery-simulator.html',
+    '08-03-family-game.html': '09-03-family-game.html'
+  };
+  // страницы, где старый файл слился с другим: пункты чеклиста не переносим
+  var MERGED_OLD = {
+    '01-03-terms.html': 1, '01-06-payoff.html': 1, '01-05-value.html': 1,
+    '02-02-pricing-factors.html': 1, '07-04-iv-rank.html': 1, '03-05-capital-management.html': 1,
+    '04-03-options-hedging.html': 1, '06-04-management-rules.html': 1, '07-07-taxes.html': 1,
+    '10-01-synthetics.html': 1, '10-03-joint-constructions.html': 1
+  };
 
   /* ---------------- Утилиты ---------------- */
   function storeGet(key, dflt) {
@@ -88,6 +132,7 @@
   function storeSet(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
+  function storeDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
   function currentFile() {
     var m = location.pathname.split('/').pop();
     return m && m.indexOf('.html') > -1 ? m : 'index.html';
@@ -103,14 +148,12 @@
     return -1;
   }
   function sectionNum(item) {
-    // порядковый номер раздела внутри части
     var n = 0;
     for (var i = 0; i < NAV.length; i++) {
       if (NAV[i].p === item.p) { n++; if (NAV[i].f === item.f) return n; }
     }
     return n;
   }
-  function partNum(item) { return item.p; }
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -131,6 +174,35 @@
   function firstUnread() {
     for (var i = 0; i < NAV.length; i++) if (!isRead(NAV[i].f)) return NAV[i];
     return NAV[NAV.length - 1];
+  }
+
+  function migrateStorage() {
+    if (storeGet('oc-migr-v2', false)) return;
+    // прогресс: старый ключ → новый (OR при слиянии)
+    try {
+      var p = getProgress();
+      var np = {};
+      Object.keys(p).forEach(function (old) {
+        var nf = OLD2NEW[old] || old;
+        if (nf && NAV.some(function (n) { return n.f === nf; })) np[nf] = np[nf] || !!p[old];
+      });
+      storeSet(PKEY, np);
+    } catch (e) {}
+    // чеклисты: только для страниц, переехавших один-в-один
+    try {
+      Object.keys(OLD2NEW).forEach(function (old) {
+        var nf = OLD2NEW[old];
+        if (!nf || MERGED_OLD[old]) return;
+        if (old === nf) return;
+        for (var i = 0; i < 12; i++) {
+          var v = storeGet('oc-cl:' + old + ':' + i, null);
+          if (v !== null && storeGet('oc-cl:' + nf + ':' + i, null) === null) {
+            storeSet('oc-cl:' + nf + ':' + i, v);
+          }
+        }
+      });
+    } catch (e) {}
+    storeSet('oc-migr-v2', true);
   }
 
   /* ---------------- Тема ---------------- */
@@ -205,7 +277,6 @@
     html += '</nav>';
     root.innerHTML = html;
   }
-  function isAllRead(list) { return list.every(function (x) { return isRead(x.f); }); }
 
   /* ---------------- Хлебные крошки ---------------- */
   function renderCrumbs() {
@@ -356,7 +427,6 @@
       panel.appendChild(btn);
       mount.appendChild(panel);
       markRead(currentFile());
-      // обновить отметки в сайдбаре
       renderSidebar();
       if (document.getElementById('toc-root')) renderTOC();
     }
@@ -396,8 +466,95 @@
     root.innerHTML = html;
   }
 
+  /* ---------------- Карта раздела, «погружения», режим ---------------- */
+  function initDives() {
+    var file = currentFile();
+    var dives = document.querySelectorAll('details.dive');
+    dives.forEach(function (d, i) {
+      var key = 'oc-dive:' + file + ':' + i;
+      var saved = storeGet(key, null);
+      if (saved !== null) d.open = !!saved;
+      d.addEventListener('toggle', function () { storeSet(key, d.open); });
+    });
+  }
+
+  function initFocusMode() {
+    var bar = document.querySelector('.topbar');
+    if (!bar) return;
+    var themeBtn = document.getElementById('theme-btn');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'focus-btn';
+    btn.className = 'focus-btn';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.title = 'Режим «только главное»: скрыть все блоки «Погрузиться»';
+    btn.textContent = 'Главное';
+    if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(btn, themeBtn);
+    else bar.appendChild(btn);
+    function apply(on) {
+      if (on) document.documentElement.setAttribute('data-focus', 'core');
+      else document.documentElement.removeAttribute('data-focus');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('on', on);
+    }
+    apply(!!storeGet('oc-focus', false));
+    btn.addEventListener('click', function () {
+      var on = document.documentElement.getAttribute('data-focus') !== 'core';
+      storeSet('oc-focus', on);
+      apply(on);
+    });
+  }
+
+  function initPageFrame() {
+    var art = document.querySelector('article');
+    var cur = findNav();
+    if (!art || !cur) return;
+    if (art.querySelector('.pmap')) return; // уже вставлена
+
+    var heads = [].slice.call(art.querySelectorAll('h2')).filter(function (h) {
+      return !h.closest('.checklist') && !h.closest('.quiz-block') && !h.closest('details') && !h.closest('.callout');
+    });
+    if (!heads.length) return;
+
+    var chips = '';
+    heads.forEach(function (h, i) {
+      var id = 's' + (i + 1);
+      h.id = id;
+      chips += '<a class="pmap-chip" href="#' + id + '">' + esc(h.textContent.trim()) + '</a>';
+    });
+
+    var words = (art.textContent || '').split(/\s+/).length;
+    var mins = Math.max(2, Math.round(words / 180));
+    var idx = navIndex();
+    var next = idx >= 0 && idx < NAV.length - 1 ? NAV[idx + 1] : null;
+
+    var bar = document.createElement('div');
+    bar.className = 'pmap';
+    bar.innerHTML =
+      '<div class="pmap-head"><span class="pmap-time">⏱ ' + mins + ' мин</span>' +
+      '<span class="pmap-label">Карта раздела</span>' +
+      '<span class="pmap-actions">' +
+      '<a class="pmap-act" href="#quiz">К тесту</a>' +
+      '<button type="button" class="pmap-act pmap-skip" title="Отметить раздел пройденным и перейти к следующему">Я это знаю →</button>' +
+      '</span></div>' +
+      '<div class="pmap-chips">' + chips + '</div>';
+
+    var lead = art.querySelector('.lead');
+    if (lead && lead.nextSibling) art.insertBefore(bar, lead.nextSibling);
+    else art.insertBefore(bar, art.firstChild);
+
+    var skip = bar.querySelector('.pmap-skip');
+    if (skip) skip.addEventListener('click', function () {
+      markRead(cur.f);
+      renderSidebar();
+      if (next) location.href = next.f;
+      else location.href = 'index.html';
+    });
+  }
+
   /* ---------------- Запуск ---------------- */
   function init() {
+    migrateStorage();
     initTheme();
     initProgressBar();
     renderSidebar();
@@ -406,14 +563,20 @@
     initSearch();
     initChecklists();
     initMobileNav();
+    initDives();
+    initFocusMode();
+    initPageFrame();
     renderTOC();
-    // автоотметка «прочитано», если пользователь долистал до пейджера (без теста тоже честно)
+    // автоотметка «прочитано», если пользователь долистал до пейджера
     var pager = document.querySelector('[data-pager]');
     if (pager && findNav()) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { markRead(currentFile()); io.disconnect(); } });
-      }, { threshold: 0.5 });
-      io.observe(pager);
+      if (!('IntersectionObserver' in window)) { markRead(currentFile()); }
+      else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { markRead(currentFile()); io.disconnect(); renderSidebar(); } });
+        }, { threshold: 0.5 });
+        io.observe(pager);
+      }
     }
   }
 
@@ -426,6 +589,7 @@
     markRead: markRead,
     getProgress: getProgress,
     progressStats: progressStats,
-    currentFile: currentFile
+    currentFile: currentFile,
+    sectionNum: sectionNum
   };
 })();

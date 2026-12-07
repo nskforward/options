@@ -39,7 +39,7 @@ def check_nav_match():
 
 def check_page(fname, text):
     # Страница-игра симулятора вместо теста содержит игровой контейнер
-    if fname == "08-02-lottery-simulator.html":
+    if fname == "09-02-lottery-simulator.html":
         for needle, desc in [('id="sim-app"', "контейнер игры #sim-app"),
                              ('assets/sim-data.js', "данные симулятора"),
                              ('assets/sim-engine.js', "движок симулятора")]:
@@ -62,16 +62,21 @@ def check_page(fname, text):
         ('id="crumbs"', "хлебные крошки"),
         ('lang="ru"', "атрибут lang"),
         ('viewport', "meta viewport"),
+        ('assets/fonts/InterVariable.woff2', "локальный шрифт Inter"),
     ]
     for needle, desc in required:
-        if needle in ('id="quiz"', 'renderQuiz(') and fname == "08-02-lottery-simulator.html":
+        if needle in ('id="quiz"', 'renderQuiz(') and fname == "09-02-lottery-simulator.html":
             continue  # на странице-игре теста нет по дизайну
         if needle not in text:
             errors.append(f"{fname}: отсутствует {desc}")
     # тест: 4-6 вопросов
     nq = len(re.findall(r'\bq:\s*["\']', text))
-    if "quiz" in text.lower() and not (4 <= nq <= 6) and "08-02" not in fname:
+    if "quiz" in text.lower() and not (4 <= nq <= 6) and "09-02" not in fname:
         warnings.append(f"{fname}: подозрительное число вопросов теста: {nq}")
+    # виджеты: не больше двух интерактивных блоков на страницу
+    nw = len(re.findall(r'data-widget=', text)) + len(re.findall(r'data-tabs', text))
+    if nw > 2:
+        warnings.append(f"{fname}: интерактивных блоков {nw} (договорено не больше 2)")
     # external resources
     for m in re.finditer(r'(?:src|href)\s*=\s*"https?://[^"]+"', text):
         url = m.group(1)
@@ -90,7 +95,8 @@ def main():
         # index проверяем мягче
         else:
             for needle, desc in [('<link rel="stylesheet" href="assets/styles.css">', "стили"),
-                                 ('id="toc-root"', "toc-root")]:
+                                 ('id="toc-root"', "toc-root"),
+                                 ('assets/fonts/InterVariable.woff2', "локальный шрифт Inter")]:
                 if needle not in text:
                     errors.append(f"index.html: отсутствует {desc}")
 
