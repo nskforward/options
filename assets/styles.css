@@ -995,3 +995,14 @@ details.dive h2 { font-size: 1.12em; margin-top: .9em; }
   stroke-width: 3px;
   stroke-linejoin: round;
 }
+
+@media (max-width: 700px) {
+  .pmap-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pmap-chip { flex: 0 0 auto; }
+}
